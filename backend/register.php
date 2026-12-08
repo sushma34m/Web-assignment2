@@ -63,6 +63,23 @@ function cleanInput($value): string
     return $cleaned;
 }
 
+/**
+ * Portable string length helper that works even when php-mbstring is not enabled.
+ */
+function strLength(string $value): int
+{
+    if (function_exists('mb_strlen')) {
+        return mb_strlen($value, 'UTF-8');
+    }
+    if (function_exists('iconv_strlen')) {
+        $len = iconv_strlen($value, 'UTF-8');
+        if ($len !== false) {
+            return $len;
+        }
+    }
+    return strlen($value);
+}
+
 // Read POST parameters (with JSON body fallback if $_POST is empty)
 $input = $_POST;
 if (empty($input)) {
@@ -99,7 +116,7 @@ $errors = [];
 // Full Name
 if ($data['fullName'] === '') {
     $errors['fullName'] = 'Full Name is required.';
-} elseif (mb_strlen($data['fullName']) < 2 || mb_strlen($data['fullName']) > 100) {
+} elseif (strLength($data['fullName']) < 2 || strLength($data['fullName']) > 100) {
     $errors['fullName'] = 'Full Name must be between 2 and 100 characters.';
 } elseif (!preg_match("/^[A-Za-z\s.'-]+$/u", $data['fullName'])) {
     $errors['fullName'] = 'Full Name contains invalid characters.';
@@ -152,21 +169,21 @@ if ($data['mobile'] === '') {
 // Address
 if ($data['address'] === '') {
     $errors['address'] = 'Address is required.';
-} elseif (mb_strlen($data['address']) < 5 || mb_strlen($data['address']) > 300) {
+} elseif (strLength($data['address']) < 5 || strLength($data['address']) > 300) {
     $errors['address'] = 'Address must be between 5 and 300 characters.';
 }
 
 // City
 if ($data['city'] === '') {
     $errors['city'] = 'City is required.';
-} elseif (mb_strlen($data['city']) < 2 || mb_strlen($data['city']) > 80) {
+} elseif (strLength($data['city']) < 2 || strLength($data['city']) > 80) {
     $errors['city'] = 'City must be between 2 and 80 characters.';
 }
 
 // State
 if ($data['state'] === '') {
     $errors['state'] = 'Please select a State.';
-} elseif (mb_strlen($data['state']) > 80) {
+} elseif (strLength($data['state']) > 80) {
     $errors['state'] = 'State value is too long.';
 }
 
@@ -185,14 +202,14 @@ if ($data['qualification'] === '') {
 // College / Institution Name
 if ($data['institution'] === '') {
     $errors['institution'] = 'College / Institution Name is required.';
-} elseif (mb_strlen($data['institution']) < 2 || mb_strlen($data['institution']) > 150) {
+} elseif (strLength($data['institution']) < 2 || strLength($data['institution']) > 150) {
     $errors['institution'] = 'Institution Name must be between 2 and 150 characters.';
 }
 
 // Course
 if ($data['course'] === '') {
     $errors['course'] = 'Course is required.';
-} elseif (mb_strlen($data['course']) < 2 || mb_strlen($data['course']) > 120) {
+} elseif (strLength($data['course']) < 2 || strLength($data['course']) > 120) {
     $errors['course'] = 'Course must be between 2 and 120 characters.';
 }
 
