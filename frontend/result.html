@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration Summary | Student Online Registration</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">SR</span>
+        <div>
+          <h1>Student Registration Portal</h1>
+          <p class="subtitle">Submitted Registration Record</p>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Registration Form</a>
+        <a href="result.html" class="nav-link active">Registration Summary</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div id="emptyState" class="empty-card" hidden>
+      <h2>No Registration Record Found</h2>
+      <p>No active student registration submission was found in this session. Please complete and submit the registration form first.</p>
+      <a href="index.html" class="btn btn-primary">Go to Registration Form</a>
+    </div>
+
+    <section id="resultSection" class="result-card" hidden>
+      <div class="result-header">
+        <div>
+          <span class="status-pill">Registration Confirmed</span>
+          <h2>Student Registration Acknowledgment</h2>
+          <p id="submittedTimestamp" class="timestamp-text"></p>
+        </div>
+        <div class="reg-number-box">
+          <span class="reg-label">Registration Number</span>
+          <strong id="resRegistrationNumber" class="reg-value">--</strong>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="summary-table" aria-label="Submitted Student Registration Information">
+          <tbody>
+            <tr class="table-section-row">
+              <th colspan="2">Registration Details</th>
+            </tr>
+            <tr>
+              <th>Registration Number</th>
+              <td id="resRegNoCell">--</td>
+            </tr>
+
+            <tr class="table-section-row">
+              <th colspan="2">Personal Information</th>
+            </tr>
+            <tr>
+              <th>Full Name</th>
+              <td id="resFullName">--</td>
+            </tr>
+            <tr>
+              <th>Date of Birth</th>
+              <td id="resDob">--</td>
+            </tr>
+            <tr>
+              <th>Gender</th>
+              <td id="resGender">--</td>
+            </tr>
+            <tr>
+              <th>Email</th>
+              <td id="resEmail">--</td>
+            </tr>
+            <tr>
+              <th>Mobile Number</th>
+              <td id="resMobile">--</td>
+            </tr>
+
+            <tr class="table-section-row">
+              <th colspan="2">Address Details</th>
+            </tr>
+            <tr>
+              <th>Address</th>
+              <td id="resAddress">--</td>
+            </tr>
+            <tr>
+              <th>City</th>
+              <td id="resCity">--</td>
+            </tr>
+            <tr>
+              <th>State</th>
+              <td id="resState">--</td>
+            </tr>
+            <tr>
+              <th>PIN Code</th>
+              <td id="resPinCode">--</td>
+            </tr>
+
+            <tr class="table-section-row">
+              <th colspan="2">Educational Details</th>
+            </tr>
+            <tr>
+              <th>Qualification</th>
+              <td id="resQualification">--</td>
+            </tr>
+            <tr>
+              <th>College / Institution</th>
+              <td id="resInstitution">--</td>
+            </tr>
+            <tr>
+              <th>Course</th>
+              <td id="resCourse">--</td>
+            </tr>
+            <tr>
+              <th>Year of Study</th>
+              <td id="resYearOfStudy">--</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="result-actions no-print">
+        <button type="button" id="backBtn" class="btn btn-secondary">Back to Form</button>
+        <button type="button" id="printBtn" class="btn btn-primary">Print Summary</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container">
+      <p>Student Online Registration System &bull; Web Programming Assignment 2</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Netlify local state
+.netlify/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
